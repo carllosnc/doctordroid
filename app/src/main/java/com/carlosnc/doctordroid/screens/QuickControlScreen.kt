@@ -153,8 +153,8 @@ fun QuickControlScreen(
         ) {
             // Section 1: Quick Action Tiles (Grid)
             Text(
-                text = "QUICK TILES",
-                style = MaterialTheme.typography.labelMedium,
+                text = "Quick Tiles",
+                style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold
             )
@@ -254,8 +254,8 @@ fun QuickControlScreen(
 
             // Section 2: Display & Screen Brightness
             Text(
-                text = "DISPLAY & BRIGHTNESS",
-                style = MaterialTheme.typography.labelMedium,
+                text = "Display & Brightness",
+                style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold
             )
@@ -325,8 +325,8 @@ fun QuickControlScreen(
 
             // Section 3: Sound Profile & Ringer Mode
             Text(
-                text = "SOUND PROFILE",
-                style = MaterialTheme.typography.labelMedium,
+                text = "Sound Profile",
+                style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold
             )
@@ -430,8 +430,8 @@ fun QuickControlScreen(
 
             // Section 4: Granular Volume Controls with Mute/Restore
             Text(
-                text = "VOLUME CHANNELS",
-                style = MaterialTheme.typography.labelMedium,
+                text = "Volume Channels",
+                style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Bold
             )
