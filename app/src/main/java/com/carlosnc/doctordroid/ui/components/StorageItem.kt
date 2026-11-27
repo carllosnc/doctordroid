@@ -62,6 +62,6 @@ fun StorageItem(
         leadingContent = {
             ListIcon(icon = icon)
         },
-        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent)
     )
 }
