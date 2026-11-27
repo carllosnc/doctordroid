@@ -37,9 +37,9 @@ val OutlineVariantLight = Color(0xFFE2E8F0)    // Slate 200 (Crisp 1.dp dividers
 // Surfaces & Backgrounds - Dark Theme
 val BackgroundDark = Color(0xFF0B0F19)         // Deep Midnight Canvas
 val OnBackgroundDark = Color(0xFFF1F5F9)       // Slate 100
-val SurfaceDark = Color(0xFF141C2E)            // Distinct Elevated Surface
+val SurfaceDark = Color(0xFF0B0F19)            // Deep Midnight Surface (unified with background)
 val OnSurfaceDark = Color(0xFFF8FAFC)          // Slate 50
-val SurfaceVariantDark = Color(0xFF1A2438)     // Card Container
+val SurfaceVariantDark = Color(0xFF141C2E)     // Subtle Elevated Container
 val OnSurfaceVariantDark = Color(0xFF94A3B8)   // Slate 400
 val OutlineDark = Color(0xFF475569)            // Slate 600
-val OutlineVariantDark = Color(0xFF2B3A52)     // High-contrast Divider & Border
+val OutlineVariantDark = Color(0xFF243044)     // High-contrast Divider & Border
