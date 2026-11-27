@@ -59,6 +59,6 @@ fun DashboardListItem(
             ListIcon(icon = leftIcon)
         },
         trailingContent = trailing,
-        colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface)
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent)
     )
 }
