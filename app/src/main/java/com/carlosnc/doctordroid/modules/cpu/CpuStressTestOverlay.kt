@@ -448,6 +448,9 @@ private fun CpuPerformanceChart(
     totalSeconds: Int,
     modifier: Modifier = Modifier
 ) {
+    val path = remember { Path() }
+    val fillPath = remember { Path() }
+
     Canvas(modifier = modifier) {
         if (scores.isEmpty()) return@Canvas
 
@@ -467,8 +470,8 @@ private fun CpuPerformanceChart(
         }
 
         val stepX = w / (totalSeconds - 1).coerceAtLeast(1)
-        val path = Path()
-        val fillPath = Path()
+        path.reset()
+        fillPath.reset()
 
         scores.forEachIndexed { index, score ->
             val x = index * stepX

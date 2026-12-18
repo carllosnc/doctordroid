@@ -13,7 +13,9 @@ import kotlinx.coroutines.launch
 
 class NetworkViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val _networkInfo = MutableStateFlow(getNetworkDetails(application))
+    private val _networkInfo = MutableStateFlow(
+        NetworkDetails("—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—")
+    )
     val networkInfo: StateFlow<NetworkDetails> = _networkInfo.asStateFlow()
 
     init {

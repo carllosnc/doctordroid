@@ -13,7 +13,9 @@ import kotlinx.coroutines.launch
 
 class AudioViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val _audioInfo = MutableStateFlow(getAudioInfo(application))
+    private val _audioInfo = MutableStateFlow(
+        AudioInfo(0, 1, 0, 1, 0, 1, 0, 1, 0, 1, "—", false, false, false, false)
+    )
     val audioInfo: StateFlow<AudioInfo> = _audioInfo.asStateFlow()
 
     init {

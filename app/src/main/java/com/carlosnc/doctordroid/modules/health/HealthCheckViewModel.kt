@@ -5,9 +5,12 @@ import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.update
 
 data class HealthCheckUiState(
@@ -29,7 +32,8 @@ class HealthCheckViewModel(application: Application) : AndroidViewModel(applicat
     }
 
     private fun loadSensors() {
-        val sensorManager = getApplication<Application>().getSystemService(Context.SENSOR_SERVICE) as? SensorManager
+        viewModelScope.launch(Dispatchers.IO) {
+            val sensorManager = getApplication<Application>().getSystemService(Context.SENSOR_SERVICE) as? SensorManager
         val sensorList = listOf(
             SensorItemData(
                 type = Sensor.TYPE_ACCELEROMETER,
@@ -75,6 +79,7 @@ class HealthCheckViewModel(application: Application) : AndroidViewModel(applicat
             )
         )
         _uiState.update { it.copy(sensors = sensorList) }
+        }
     }
 
     fun openSensorLab(tab: SensorTab) {

@@ -3,6 +3,7 @@ package com.carlosnc.doctordroid.screens
 import android.app.Application
 import android.os.Build
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
 import com.carlosnc.doctordroid.modules.battery.BatteryInfo
 import com.carlosnc.doctordroid.modules.battery.getBatteryInfo
 import com.carlosnc.doctordroid.modules.memory.MemoryInfo
@@ -12,9 +13,11 @@ import com.carlosnc.doctordroid.modules.network.getNetworkDetails
 import com.carlosnc.doctordroid.modules.storage.StorageInfo
 import com.carlosnc.doctordroid.modules.storage.getStorageInfo
 import com.carlosnc.doctordroid.utils.formatSize
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -39,11 +42,35 @@ data class DeviceResumeUiState(
 
 class DeviceResumeViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val _uiState = MutableStateFlow(createUiState(application))
+    private val _uiState = MutableStateFlow(
+        DeviceResumeUiState(
+            brand = Build.BRAND.replaceFirstChar { it.uppercase() },
+            model = Build.MODEL,
+            coreCount = Runtime.getRuntime().availableProcessors(),
+            processorName = "—",
+            securityPatch = Build.VERSION.SECURITY_PATCH,
+            formattedDate = "—",
+            storageInfo = StorageInfo("", 0L, 0L, 0L, 0f),
+            memoryInfo = MemoryInfo(0L, 0L, 0L, 0L, false, 0f),
+            batteryInfo = BatteryInfo(0, "—", "—", "—", 0L, "—", 0, 0, 0, 0f, -1),
+            networkInfo = NetworkDetails("—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—", "—"),
+            simInfo = "—",
+            displayInfo = Pair("—", "—"),
+            healthScore = 0,
+            healthRating = "—",
+            formattedSpecSheet = ""
+        )
+    )
     val uiState: StateFlow<DeviceResumeUiState> = _uiState.asStateFlow()
 
+    init {
+        refresh()
+    }
+
     fun refresh() {
-        _uiState.value = createUiState(getApplication())
+        viewModelScope.launch(Dispatchers.IO) {
+            _uiState.value = createUiState(getApplication())
+        }
     }
 
     private fun createUiState(context: Application): DeviceResumeUiState {

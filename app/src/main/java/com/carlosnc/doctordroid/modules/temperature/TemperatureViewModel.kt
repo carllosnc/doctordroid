@@ -25,11 +25,7 @@ data class TemperatureUiState(
 
 class TemperatureViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val _uiState = MutableStateFlow(
-        TemperatureUiState(
-            batteryTemp = getBatteryTemperature(application)
-        )
-    )
+    private val _uiState = MutableStateFlow(TemperatureUiState())
     val uiState: StateFlow<TemperatureUiState> = _uiState.asStateFlow()
 
     private val sensorManager = application.getSystemService(Context.SENSOR_SERVICE) as? SensorManager

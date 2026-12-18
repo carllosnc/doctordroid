@@ -1,10 +1,11 @@
 package com.carlosnc.doctordroid.navigation
 
-import androidx.compose.animation.AnimatedContentTransitionScope
-import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
@@ -27,7 +28,8 @@ import com.carlosnc.doctordroid.screens.HomeScreen
 import com.carlosnc.doctordroid.screens.QuickControlScreen
 import kotlinx.serialization.Serializable
 
-private const val NAV_ANIM_DURATION = 300
+private const val NAV_ANIM_DURATION = 350
+private val IosEase = CubicBezierEasing(0.2833f, 0.99f, 0.31833f, 0.99f)
 
 @Serializable
 object Home
@@ -86,28 +88,34 @@ fun AppNavHost(
         startDestination = Home,
         modifier = modifier,
         enterTransition = {
-            slideIntoContainer(
-                towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                animationSpec = tween(NAV_ANIM_DURATION, easing = FastOutSlowInEasing)
-            ) + fadeIn(animationSpec = tween(NAV_ANIM_DURATION, easing = FastOutSlowInEasing))
+            slideInHorizontally(
+                initialOffsetX = { fullWidth -> fullWidth },
+                animationSpec = tween(NAV_ANIM_DURATION, easing = IosEase)
+            )
         },
         exitTransition = {
-            slideOutOfContainer(
-                towards = AnimatedContentTransitionScope.SlideDirection.Start,
-                animationSpec = tween(NAV_ANIM_DURATION, easing = FastOutSlowInEasing)
-            ) + fadeOut(animationSpec = tween(NAV_ANIM_DURATION, easing = FastOutSlowInEasing))
+            slideOutHorizontally(
+                targetOffsetX = { fullWidth -> -fullWidth / 4 },
+                animationSpec = tween(NAV_ANIM_DURATION, easing = IosEase)
+            ) + fadeOut(
+                targetAlpha = 0.85f,
+                animationSpec = tween(NAV_ANIM_DURATION, easing = IosEase)
+            )
         },
         popEnterTransition = {
-            slideIntoContainer(
-                towards = AnimatedContentTransitionScope.SlideDirection.End,
-                animationSpec = tween(NAV_ANIM_DURATION, easing = FastOutSlowInEasing)
-            ) + fadeIn(animationSpec = tween(NAV_ANIM_DURATION, easing = FastOutSlowInEasing))
+            slideInHorizontally(
+                initialOffsetX = { fullWidth -> -fullWidth / 4 },
+                animationSpec = tween(NAV_ANIM_DURATION, easing = IosEase)
+            ) + fadeIn(
+                initialAlpha = 0.85f,
+                animationSpec = tween(NAV_ANIM_DURATION, easing = IosEase)
+            )
         },
         popExitTransition = {
-            slideOutOfContainer(
-                towards = AnimatedContentTransitionScope.SlideDirection.End,
-                animationSpec = tween(NAV_ANIM_DURATION, easing = FastOutSlowInEasing)
-            ) + fadeOut(animationSpec = tween(NAV_ANIM_DURATION, easing = FastOutSlowInEasing))
+            slideOutHorizontally(
+                targetOffsetX = { fullWidth -> fullWidth },
+                animationSpec = tween(NAV_ANIM_DURATION, easing = IosEase)
+            )
         }
     ) {
         composable<Home> {

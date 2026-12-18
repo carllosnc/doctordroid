@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 
 class MemoryViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val _memoryInfo = MutableStateFlow(getMemoryInfo(application))
+    private val _memoryInfo = MutableStateFlow(MemoryInfo(0L, 0L, 0L, 0L, false, 0f))
     val memoryInfo: StateFlow<MemoryInfo> = _memoryInfo.asStateFlow()
 
     init {

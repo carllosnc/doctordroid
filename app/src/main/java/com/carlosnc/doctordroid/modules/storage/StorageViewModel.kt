@@ -19,11 +19,16 @@ class StorageViewModel(application: Application) : AndroidViewModel(application)
 
     private val _uiState = MutableStateFlow(
         StorageUiState(
-            storageInfo = getStorageInfo(),
-            fileTypeUsage = getFileTypeUsage()
+            storageInfo = StorageInfo("", 0L, 0L, 0L, 0f),
+            fileTypeUsage = emptyList(),
+            isLoading = true
         )
     )
     val uiState: StateFlow<StorageUiState> = _uiState.asStateFlow()
+
+    init {
+        refresh()
+    }
 
     fun refresh() {
         viewModelScope.launch(Dispatchers.IO) {

@@ -8,6 +8,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -89,9 +92,14 @@ fun MainScreen(
     onToggleFloatingMonitor: () -> Unit
 ) {
     val navController = rememberNavController()
-    AppNavHost(
-        navController = navController,
-        isMonitorActive = isMonitorActive,
-        onToggleFloatingMonitor = onToggleFloatingMonitor
-    )
+    Surface(
+        modifier = androidx.compose.ui.Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background
+    ) {
+        AppNavHost(
+            navController = navController,
+            isMonitorActive = isMonitorActive,
+            onToggleFloatingMonitor = onToggleFloatingMonitor
+        )
+    }
 }

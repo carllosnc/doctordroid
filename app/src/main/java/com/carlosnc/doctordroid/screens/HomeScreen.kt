@@ -7,8 +7,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Speed
@@ -93,77 +92,88 @@ fun HomeScreen(
             )
         }
     ) { innerPadding ->
-        Column(
+        val cardModifier = Modifier.fillMaxWidth()
+        LazyColumn(
             modifier = Modifier
                 .padding(innerPadding)
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState()),
+                .fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(0.dp)
         ) {
-            val cardModifier = Modifier.fillMaxWidth()
-
-            HealthCheckCard(
+            item(key = "health") {
+                HealthCheckCard(
                     onClick = onHealthCheckClick,
                     modifier = cardModifier
                 )
-
+            }
+            item(key = "device") {
                 DeviceCard(
                     onClick = onDeviceClick,
                     modifier = cardModifier
                 )
-
+            }
+            item(key = "storage") {
                 StorageCard(
                     onClick = onStorageClick,
                     modifier = cardModifier
                 )
-
+            }
+            item(key = "file_analysis") {
                 FileAnalysisCard(
                     onClick = onFileAnalysisClick,
                     modifier = cardModifier
                 )
-
+            }
+            item(key = "memory") {
                 MemoryCard(
                     onClick = onMemoryClick,
                     modifier = cardModifier
                 )
-
+            }
+            item(key = "network") {
                 NetworkCard(
                     onClick = onNetworkClick,
                     modifier = cardModifier
                 )
-
+            }
+            item(key = "audio") {
                 AudioCard(
                     onClick = onAudioClick,
                     modifier = cardModifier
                 )
-
+            }
+            item(key = "battery") {
                 BatteryCard(
                     onClick = onBatteryClick,
                     modifier = cardModifier
                 )
-
+            }
+            item(key = "cpu") {
                 CpuCard(
                     onClick = onCpuClick,
                     modifier = cardModifier
                 )
-
+            }
+            item(key = "gpu") {
                 GpuCard(
                     onClick = onGpuClick,
                     modifier = cardModifier
                 )
-
+            }
+            item(key = "camera") {
                 CameraCard(
                     onClick = onCameraClick,
                     modifier = cardModifier
                 )
-
+            }
+            item(key = "temperature") {
                 TemperatureCard(
                     onClick = onTemperatureClick,
                     modifier = cardModifier
                 )
-
-                // Extra padding at the bottom for scrolling
+            }
+            item(key = "bottom_spacer") {
                 Spacer(modifier = Modifier.height(32.dp))
+            }
         }
     }
 }

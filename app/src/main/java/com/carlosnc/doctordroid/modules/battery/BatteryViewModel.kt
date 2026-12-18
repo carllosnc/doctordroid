@@ -13,7 +13,9 @@ import kotlinx.coroutines.launch
 
 class BatteryViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val _batteryInfo = MutableStateFlow(getBatteryInfo(application))
+    private val _batteryInfo = MutableStateFlow(
+        BatteryInfo(0, "—", "—", "—", 0L, "—", 0, 0, 0, 0f, -1)
+    )
     val batteryInfo: StateFlow<BatteryInfo> = _batteryInfo.asStateFlow()
 
     init {
