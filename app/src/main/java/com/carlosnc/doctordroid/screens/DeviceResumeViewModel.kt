@@ -62,7 +62,7 @@ class DeviceResumeViewModel(application: Application) : AndroidViewModel(applica
         } else {
             Build.HARDWARE
         }
-        val secPatch = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) Build.VERSION.SECURITY_PATCH else "N/A"
+        val secPatch = Build.VERSION.SECURITY_PATCH
         val dateStr = SimpleDateFormat("dd/MM/yyyy • HH:mm", Locale.getDefault()).format(Date())
 
         val storageUsedPct = if (storage.totalBytes > 0) {

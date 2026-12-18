@@ -70,7 +70,10 @@ fun FileAnalysisScreen(
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
     ) { granted ->
-        if (granted.values.all { it }) {
+        val hasFullAccess = granted.values.all { it }
+        val hasSelectedAccess = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+            granted[Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED] == true
+        if (hasFullAccess || hasSelectedAccess) {
             viewModel.onPermissionGranted()
         } else {
             viewModel.onPermissionDenied()
@@ -78,7 +81,14 @@ fun FileAnalysisScreen(
     }
 
     fun checkAndRequestPermissions() {
-        val needed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        val needed = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            arrayOf(
+                Manifest.permission.READ_MEDIA_IMAGES,
+                Manifest.permission.READ_MEDIA_VIDEO,
+                Manifest.permission.READ_MEDIA_AUDIO,
+                Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED
+            )
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             arrayOf(
                 Manifest.permission.READ_MEDIA_IMAGES,
                 Manifest.permission.READ_MEDIA_VIDEO,
@@ -90,7 +100,12 @@ fun FileAnalysisScreen(
         val allGranted = needed.all {
             ContextCompat.checkSelfPermission(context, it) == PackageManager.PERMISSION_GRANTED
         }
-        if (allGranted) {
+        val partialGranted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED
+            ) == PackageManager.PERMISSION_GRANTED
+        if (allGranted || partialGranted) {
             viewModel.onPermissionGranted()
         } else {
             permissionLauncher.launch(needed)

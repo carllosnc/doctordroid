@@ -242,11 +242,9 @@ fun getHardwareInfo(context: Context): HardwareInfo {
     val telephonyManager = context.getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager
     val simCount = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         telephonyManager?.supportedModemCount ?: 1
-    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+    } else {
         @Suppress("DEPRECATION")
         telephonyManager?.phoneCount ?: 1
-    } else {
-        1
     }
     val simInfo = if (simCount > 1) "Dual SIM ($simCount slots)" else "Single SIM"
 

@@ -495,11 +495,9 @@ fun getSimInfo(context: Context): String {
     val telephonyManager = context.getSystemService(Context.TELEPHONY_SERVICE) as? TelephonyManager ?: return "Unknown"
     val simCount = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
         telephonyManager.supportedModemCount
-    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+    } else {
         @Suppress("DEPRECATION")
         telephonyManager.phoneCount
-    } else {
-        1
     }
     return if (simCount > 1) "Dual SIM" else "Single SIM"
 }
@@ -587,7 +585,7 @@ fun formatDeviceDisplayName(brand: String, model: String): String {
 
 fun shareResumeImage(context: Context, view: View, scope: CoroutineScope) {
     if (view.width <= 0 || view.height <= 0) return
-    val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+    val bitmap = androidx.core.graphics.createBitmap(view.width, view.height)
     val canvas = Canvas(bitmap)
     view.draw(canvas)
 
